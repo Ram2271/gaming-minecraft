@@ -9,12 +9,13 @@
         canvas { display: block; width: 100vw; height: 100vh; }
         
         #ui, #mp-ui, #death-screen { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; background: rgba(0,0,0,0.85); padding: 30px; border-radius: 10px; z-index: 100; }
-        #mp-ui { display: flex; flex-direction: column; gap: 15px; min-width: 300px; }
+        #mp-ui { display: flex; flex-direction: column; gap: 15px; min-width: 320px; max-height: 80vh; }
         #death-screen { display: none; background: rgba(150, 0, 0, 0.85); font-size: 24px; border: 2px solid #ff0000; }
         
-        button { background: #4CAF50; border: none; color: white; padding: 12px 20px; font-size: 16px; border-radius: 5px; cursor: pointer; transition: 0.2s; font-weight: bold; }
+        button { background: #4CAF50; border: none; color: white; padding: 10px 16px; font-size: 15px; border-radius: 5px; cursor: pointer; transition: 0.2s; font-weight: bold; }
         button:hover { background: #45a049; }
-        input { padding: 10px; font-size: 16px; text-align: center; border-radius: 5px; border: none; outline: none; }
+        button:disabled { background: #555; cursor: not-allowed; }
+        input { padding: 10px; font-size: 15px; text-align: center; border-radius: 5px; border: none; outline: none; }
         
         #crosshair { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; transform: translate(-50%, -50%); pointer-events: none; z-index: 50; }
         #crosshair::before, #crosshair::after { content: ''; position: absolute; background: white; }
@@ -22,24 +23,32 @@
         #crosshair::after { top: 0; left: 9px; width: 2px; height: 20px; }
         
         #controls { position: absolute; top: 10px; left: 10px; color: white; text-shadow: 1px 1px 0 #000; font-weight: bold; line-height: 1.5; pointer-events: none; z-index: 50; }
-        #status { color: #fff; margin-top: 10px; font-size: 18px; line-height: 1.4; }
-        .id-highlight { color: #00ced1; font-weight: bold; user-select: all; background: #222; padding: 5px 10px; border-radius: 4px; display: inline-block; margin-top: 5px; }
+        #status { color: #aaa; font-size: 13px; }
         
+        /* Lobby list styles */
+        #lobby-container { background: rgba(255,255,255,0.06); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; }
+        .lobby-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 5px; font-size: 14px; }
+        .invite-btn { background: #008CBA; padding: 6px 12px; font-size: 13px; }
+        .invite-btn:hover { background: #007399; }
+
+        /* Invite Dialog Popup */
+        #invite-dialog { display: none; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(20, 20, 20, 0.95); border: 2px solid #00ced1; border-radius: 10px; padding: 15px 25px; text-align: center; color: white; z-index: 200; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+        .invite-actions { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+        .btn-decline { background: #d9534f; }
+        .btn-decline:hover { background: #c9302c; }
+
         #hp-container { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 300px; max-width: 80vw; height: 25px; background: #222; border: 3px solid #000; border-radius: 4px; display: none; z-index: 50; }
         #hp-bar { width: 100%; height: 100%; background: #28a745; transition: width 0.2s ease-in-out, background 0.2s; }
         #hp-text { position: absolute; width: 100%; top: 0; text-align: center; color: white; font-weight: bold; font-family: monospace; font-size: 16px; line-height: 25px; text-shadow: 1px 1px 0 #000; pointer-events: none; }
         
         #damage-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 0, 0, 0.4); pointer-events: none; display: none; z-index: 40; }
-        
         #coords-container { margin-top: 8px; margin-bottom: 8px; color: #00ced1; background: rgba(0,0,0,0.4); padding: 8px; border-radius: 5px; font-family: monospace; font-size: 14px; }
 
-        /* --- MOBILE CONTROLS UI --- */
+        /* Mobile Controls */
         #mobile-controls { display: none; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
-        
         #joystick-zone { position: absolute; bottom: 40px; left: 40px; width: 130px; height: 130px; pointer-events: auto; }
         #joystick-base { width: 100%; height: 100%; background: rgba(255,255,255,0.15); border-radius: 50%; border: 3px solid rgba(255,255,255,0.4); position: relative; backdrop-filter: blur(4px); }
         #joystick-stick { width: 60px; height: 60px; background: rgba(255,255,255,0.7); border-radius: 50%; position: absolute; top: 35px; left: 35px; transform: translate(0,0); box-shadow: 0 4px 10px rgba(0,0,0,0.3); pointer-events: none; }
-        
         #action-zone { position: absolute; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; pointer-events: auto; align-items: flex-end; }
         .action-row { display: flex; gap: 15px; }
         .action-btn { width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.5); color: white; font-weight: bold; font-size: 14px; backdrop-filter: blur(4px); user-select: none; }
@@ -52,6 +61,8 @@
             #coords-container { font-size: 10px; }
         }
     </style>
+    <!-- Include MQTT for effortless player discovery & presence broadcasting -->
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
     <script type="importmap">
         {
             "imports": {
@@ -68,7 +79,7 @@
     <div id="controls">
         <span id="pc-instructions">WASD: Move | MOUSE: Look | SPACE: Jump<br>L-Click: Break | R-Click: Place<br></span>
         <div id="coords-container">Loading Coordinates...</div>
-        <span id="stats">Chunks: 0 | Network: Offline | Room ID: None</span>
+        <span id="stats">Chunks: 0 | Network: Standby</span>
     </div>
     
     <div id="crosshair" style="display: none;"></div>
@@ -78,13 +89,9 @@
         <div id="hp-text">100 / 100 HP</div>
     </div>
 
-    <!-- Mobile Controls Injection -->
+    <!-- Mobile Controls -->
     <div id="mobile-controls">
-        <div id="joystick-zone">
-            <div id="joystick-base">
-                <div id="joystick-stick"></div>
-            </div>
-        </div>
+        <div id="joystick-zone"><div id="joystick-base"><div id="joystick-stick"></div></div></div>
         <div id="action-zone">
             <div class="action-row">
                 <button class="action-btn" id="btn-break">Break</button>
@@ -94,15 +101,26 @@
         </div>
     </div>
 
-    <div id="mp-ui">
-        <h1>Textured Survival</h1>
-        <div id="host-section"><button id="btn-host">Host New Game</button></div>
-        <div id="divider" style="margin: 10px 0; border-bottom: 1px solid #555;"></div>
-        <div id="join-section" style="display: flex; flex-direction: column; gap: 10px;">
-            <input type="text" id="join-id" placeholder="Enter Host ID">
-            <button id="btn-join">Join Game</button>
+    <!-- Active Invite Dialog Notification -->
+    <div id="invite-dialog">
+        <span id="invite-text">Player invites you to play!</span>
+        <div class="invite-actions">
+            <button id="btn-accept-invite">Accept</button>
+            <button class="btn-decline" id="btn-decline-invite">Decline</button>
         </div>
-        <div id="status"></div>
+    </div>
+
+    <!-- Matchmaking / Lobby UI -->
+    <div id="mp-ui">
+        <h2>Voxel Survival</h2>
+        <input type="text" id="player-nickname" placeholder="Enter your username" maxlength="15">
+        <button id="btn-host">Play Solo / Host World</button>
+        
+        <h4 style="margin: 5px 0 0 0; text-align: left;">Online Players</h4>
+        <div id="lobby-container">
+            <div style="font-size: 13px; color: #bbb;">Looking for players...</div>
+        </div>
+        <div id="status">Connecting to lobby...</div>
     </div>
 
     <div id="ui" style="display: none; cursor: pointer;">
@@ -121,7 +139,6 @@
 
         document.addEventListener('contextmenu', event => event.preventDefault());
 
-        // Device Detection
         const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
         if(isTouchDevice) document.getElementById('pc-instructions').style.display = 'none';
 
@@ -143,7 +160,7 @@
         dirLight.castShadow = true;
         scene.add(dirLight);
 
-        // --- 2. Procedural Block Textures ---
+        // --- 2. Block Textures ---
         function createPixelTexture(type) {
             const c = document.createElement('canvas'); c.width = 16; c.height = 16;
             const ctx = c.getContext('2d');
@@ -304,8 +321,7 @@
         const matFaceBase = new THREE.MeshLambertMaterial({ map: faceTexture }); const matPantsBase = new THREE.MeshLambertMaterial({ color: 0x3b3ba1 }); 
 
         const remoteHitboxes = []; const hitboxMap = new Map(); 
-        
-        let playerCounter = 1; const playerNames = new Map();
+        const playerNames = new Map();
 
         function createPlayerRig(isLocal = false) {
             const group = new THREE.Group();
@@ -403,55 +419,155 @@
                 physicsPos.set(0, 30, 0); moveVelocity.set(0,0,0); velocity.set(0,0,0);
                 updateHPUI(); localPlayer.group.visible = true;
                 document.getElementById('death-screen').style.display = 'none';
-                
-                // CRITICAL FIX: Ensure mp-ui stays hidden
                 document.getElementById('mp-ui').style.display = 'none';
-                
                 document.getElementById('ui').style.display = 'block'; 
                 broadcast({ type: 'respawn' });
             }, 3000);
         }
 
-        // --- 6. Multiplayer Networking ---
-        let peer = null; let isHost = false; let connections = []; let hostConnection = null; 
+        // --- 6. Multiplayer, Lobby & Invite System ---
+        let peer = null; 
+        let isHost = true; 
+        let connections = []; 
+        let hostConnection = null;
+        let incomingHostId = null;
 
-        function initMultiplayer(host) {
-            isHost = host;
-            peer = new Peer({ config: { iceServers: [ { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' } ] } });
+        const myName = "Player_" + Math.floor(1000 + Math.random() * 9000);
+        const nameInput = document.getElementById('player-nickname');
+        nameInput.value = myName;
 
-            peer.on('open', id => {
-                if (isHost) {
-                    document.getElementById('join-section').style.display = 'none'; document.getElementById('divider').style.display = 'none';
-                    document.getElementById('status').innerHTML = `Room Created! Share ID:<br><span class="id-highlight">${id}</span>`;
-                    document.getElementById('stats').innerText = `Chunks: ${chunks.size} | Network: Host | Room ID: ${id}`;
-                    
-                    const btn = document.getElementById('btn-host'); 
-                    btn.innerText = "Enter World"; 
-                    // CRITICAL FIX: Removed btn.onclick here, it is handled below in the event listener
-                } else {
-                    const targetId = document.getElementById('join-id').value;
-                    document.getElementById('status').innerText = `Connecting...`;
-                    hostConnection = peer.connect(targetId);
-                    hostConnection.on('open', () => {
-                        document.getElementById('stats').innerText = `Chunks: ${chunks.size} | Network: Client | Room ID: ${targetId}`;
-                        showStartScreen(); setupConnection(hostConnection);
-                    });
+        const onlinePeers = new Map(); // id -> { name, lastSeen }
+        const LOBBY_TOPIC = "voxel_game_discovery_v1";
+        
+        // Connect to public MQTT WebSocket broker for lobby presence and invites
+        const mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+
+        mqttClient.on('connect', () => {
+            document.getElementById('status').innerText = "Connected to lobby.";
+            mqttClient.subscribe(LOBBY_TOPIC);
+            
+            // Broadcast heartbeat to lobby
+            setInterval(() => {
+                if (peer && peer.id) {
+                    mqttClient.publish(LOBBY_TOPIC, JSON.stringify({
+                        type: 'presence',
+                        id: peer.id,
+                        name: nameInput.value.trim() || myName
+                    }));
                 }
-            });
+            }, 2000);
+        });
 
-            if (isHost) {
-                peer.on('connection', conn => {
-                    connections.push(conn); setupConnection(conn);
-                    conn.on('open', () => conn.send({ type: 'sync_blocks', data: Array.from(modifiedBlocks.entries()) }));
-                });
+        mqttClient.on('message', (topic, message) => {
+            try {
+                const data = JSON.parse(message.toString());
+                if (!peer || data.id === peer.id) return;
+
+                if (data.type === 'presence') {
+                    onlinePeers.set(data.id, { name: data.name, lastSeen: Date.now() });
+                    renderLobbyList();
+                } else if (data.type === 'invite' && data.targetId === peer.id) {
+                    showInviteNotification(data.fromName, data.fromId);
+                }
+            } catch(e) {}
+        });
+
+        function renderLobbyList() {
+            const container = document.getElementById('lobby-container');
+            const now = Date.now();
+            let count = 0;
+            let html = '';
+
+            for (const [id, p] of onlinePeers.entries()) {
+                if (now - p.lastSeen > 6000) { onlinePeers.delete(id); continue; }
+                count++;
+                html += `
+                    <div class="lobby-row">
+                        <span><strong>${escapeHTML(p.name)}</strong></span>
+                        <button class="invite-btn" onclick="window.sendInvite('${id}')">Send Invite</button>
+                    </div>
+                `;
+            }
+
+            if (count === 0) {
+                container.innerHTML = `<div style="font-size: 13px; color: #bbb;">No other players found yet.</div>`;
+            } else {
+                container.innerHTML = html;
             }
         }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+        }
+
+        window.sendInvite = function(targetId) {
+            mqttClient.publish(LOBBY_TOPIC, JSON.stringify({
+                type: 'invite',
+                targetId: targetId,
+                fromId: peer.id,
+                fromName: nameInput.value.trim() || myName
+            }));
+            
+            // Start hosting local game world immediately
+            isHost = true;
+            showStartScreen();
+            document.getElementById('stats').innerText = `Network: Host | In World`;
+        };
+
+        function showInviteNotification(fromName, hostPeerId) {
+            incomingHostId = hostPeerId;
+            document.getElementById('invite-text').innerText = `${fromName} invited you to play!`;
+            document.getElementById('invite-dialog').style.display = 'block';
+        }
+
+        document.getElementById('btn-decline-invite').addEventListener('click', () => {
+            document.getElementById('invite-dialog').style.display = 'none';
+            incomingHostId = null;
+        });
+
+        document.getElementById('btn-accept-invite').addEventListener('click', () => {
+            document.getElementById('invite-dialog').style.display = 'none';
+            if (incomingHostId) {
+                joinGame(incomingHostId);
+            }
+        });
+
+        function initPeer() {
+            peer = new Peer({ config: { iceServers: [ { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' } ] } });
+
+            peer.on('open', (id) => {
+                document.getElementById('status').innerText = `Lobby Active | ID: ${id.slice(0, 5)}...`;
+            });
+
+            peer.on('connection', conn => {
+                isHost = true;
+                connections.push(conn);
+                setupConnection(conn);
+                conn.on('open', () => conn.send({ type: 'sync_blocks', data: Array.from(modifiedBlocks.entries()) }));
+            });
+        }
+
+        function joinGame(targetId) {
+            isHost = false;
+            document.getElementById('status').innerText = 'Joining world...';
+            hostConnection = peer.connect(targetId);
+            
+            hostConnection.on('open', () => {
+                document.getElementById('stats').innerText = `Chunks: ${chunks.size} | Network: Client`;
+                showStartScreen();
+                setupConnection(hostConnection);
+            });
+        }
+
+        initPeer();
 
         function setupConnection(conn) {
             conn.on('data', data => {
                 if (data.id === peer.id) return; 
 
-                if (isHost && data.type !== 'sync_blocks') connections.forEach(c => { if (c.peer !== conn.peer) c.send(data); });
+                if (isHost && data.type !== 'sync_blocks') {
+                    connections.forEach(c => { if (c.peer !== conn.peer) c.send(data); });
+                }
 
                 if (data.type === 'pos') {
                     if (!remotePlayers.has(data.id)) {
@@ -460,7 +576,7 @@
                         remotePlayers.set(data.id, newRig);
                         remoteHitboxes.push(newRig.hitbox);
                         hitboxMap.set(newRig.hitbox.uuid, data.id); 
-                        if (!playerNames.has(data.id)) { playerNames.set(data.id, `Friend ${playerCounter}`); playerCounter++; }
+                        playerNames.set(data.id, data.name || 'Friend');
                     }
                     const rp = remotePlayers.get(data.id);
                     rp.targetPos.set(data.x, data.y, data.z); rp.targetYaw = data.yaw; rp.isMoving = data.isMoving; rp.isPunching = data.isPunching;
@@ -475,7 +591,8 @@
                 else if (data.type === 'death' && remotePlayers.has(data.id)) remotePlayers.get(data.id).group.visible = false;
                 else if (data.type === 'respawn' && remotePlayers.has(data.id)) remotePlayers.get(data.id).group.visible = true;
                 else if (data.type === 'sync_blocks' && !isHost) {
-                    data.data.forEach(([key, val]) => modifiedBlocks.set(key, val)); updateChunks(physicsPos); 
+                    data.data.forEach(([key, val]) => modifiedBlocks.set(key, val)); 
+                    updateChunks(physicsPos); 
                 }
             });
 
@@ -483,18 +600,17 @@
         }
 
         function broadcast(data) {
+            if (!peer) return;
             data.id = peer.id; 
+            data.name = nameInput.value.trim() || myName;
             if (isHost) connections.forEach(c => c.send(data));
             else if (hostConnection) hostConnection.send(data);
         }
 
-        // CRITICAL FIX: Smart Event Listeners to prevent room recreation loop
         document.getElementById('btn-host').addEventListener('click', () => {
-            if (!peer) initMultiplayer(true); 
-            else showStartScreen();            
-        });
-        document.getElementById('btn-join').addEventListener('click', () => {
-            if (!peer) initMultiplayer(false);
+            isHost = true;
+            document.getElementById('stats').innerText = `Chunks: ${chunks.size} | Network: Host`;
+            showStartScreen();
         });
 
         function showStartScreen() {
@@ -510,7 +626,6 @@
 
         const move = { forward: false, backward: false, left: false, right: false, joyX: 0, joyY: 0 };
         
-        // Start Game Interface Toggle
         document.getElementById('ui').addEventListener('click', () => {
             document.getElementById('ui').style.display = 'none';
             if (isTouchDevice) {
@@ -521,9 +636,8 @@
             }
         });
 
-        // PC Pointer Lock
         document.addEventListener('pointerlockchange', () => {
-            if(isTouchDevice) return; // Ignore on mobile
+            if(isTouchDevice) return;
             const isLocked = document.pointerLockElement === document.body;
             if (!isLocked) { move.forward = false; move.backward = false; move.left = false; move.right = false; }
             
@@ -536,21 +650,16 @@
             }
         });
 
-        // PC Mouse Look
         document.addEventListener('mousemove', (e) => {
             if (document.pointerLockElement !== document.body || isTouchDevice) return;
             cameraYaw -= e.movementX * 0.002; cameraPitch -= e.movementY * 0.002;
             cameraPitch = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, cameraPitch));
         });
 
-        // --- MOBILE TOUCH CONTROLS ---
-        
-        // 1. Screen Swipe Look
+        // Mobile Controls
         let touchLookId = null; let lastTouchX = 0, lastTouchY = 0;
         document.addEventListener('touchstart', (e) => {
             if(!isTouchDevice || isDead || document.getElementById('ui').style.display !== 'none') return;
-            
-            // Ignore if touching buttons or joystick
             if(e.target.tagName !== 'BUTTON' && !e.target.closest('#joystick-zone')) {
                 let touch = e.changedTouches[0];
                 touchLookId = touch.identifier;
@@ -578,7 +687,6 @@
             }
         });
 
-        // 2. Virtual Joystick
         const joyZone = document.getElementById('joystick-zone');
         const joyStick = document.getElementById('joystick-stick');
         let joyTouchId = null; let joyStartX = 0, joyStartY = 0;
@@ -660,14 +768,12 @@
             }
         }
 
-        // PC Action Clicks
         document.addEventListener('mousedown', (e) => {
             if(isTouchDevice) return;
             if (e.button === 0) performAction(true); 
             else if (e.button === 2) performAction(false); 
         });
 
-        // PC Keyboard
         document.addEventListener('keydown', (e) => {
             const isPlaying = document.getElementById('ui').style.display === 'none';
             if(!isPlaying) return; 
@@ -681,7 +787,6 @@
             if(e.code === 'KeyS') move.backward = false; if(e.code === 'KeyD') move.right = false;
         });
 
-        // Mobile Action Buttons
         document.getElementById('btn-jump').addEventListener('touchstart', (e) => { e.preventDefault(); if(canJump && !isDead) { velocity.y = jumpVelocity; canJump = false; } }, {passive: false});
         document.getElementById('btn-place').addEventListener('touchstart', (e) => { e.preventDefault(); performAction(false); }, {passive: false});
         document.getElementById('btn-break').addEventListener('touchstart', (e) => { e.preventDefault(); performAction(true); }, {passive: false});
@@ -696,7 +801,6 @@
 
         updateChunks(physicsPos); updateHPUI();
 
-        // HEARTBEAT
         setInterval(() => {
             if(!isDead && peer) { 
                 broadcast({ type: 'pos', x: physicsPos.x, y: physicsPos.y, z: physicsPos.z, yaw: localPlayer.group.rotation.y, isMoving: moveVelocity.lengthSq()>0.5, isPunching: localPlayer.isPunching });
@@ -720,11 +824,9 @@
 
                 const inputDir = new THREE.Vector3();
                 if (isPlaying) {
-                    // PC Input
                     if (move.forward) inputDir.z -= 1; if (move.backward) inputDir.z += 1;
                     if (move.left) inputDir.x -= 1; if (move.right) inputDir.x += 1;
                     
-                    // Mobile Input integration (Additive)
                     if (Math.abs(move.joyX) > 0.1) inputDir.x += move.joyX;
                     if (Math.abs(move.joyY) > 0.1) inputDir.z += move.joyY;
                 }
